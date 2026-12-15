@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Copilots to Coworkers: How Agentic AI Is Quietly Rewiring Banking — Deepak Singh Manola</title>
+<meta name="claude:search" content="A long-form article by Deepak Singh Manola on agentic AI in banking and insurance. Defines agentic systems from the arXiv literature, maps five deployment clusters across JPMorgan, Citi, BNY and Upstart with disclosed figures, covers correlated-behaviour and governance risks, and a sidebar on insurance claims and underwriting. A dark navy reading page on his personal site.">
+<meta name="description" content="Generative AI gave us better drafting. Agentic AI plans, decides, uses tools and executes. Where banks are actually deploying it, and what insurance can learn.">
+<link rel="canonical" href="https://www.linkedin.com/pulse/from-copilots-coworkers-how-agentic-ai-quietly-what-can-singh-manola-xjbfc/">
+<meta property="og:title" content="From Copilots to Coworkers: How Agentic AI Is Quietly Rewiring Banking">
+<meta property="og:description" content="The gap between boardroom ambition and shop-floor deployment has rarely been wider.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2A4D; --ink-deep:#0A2140; --bone:#F5F8FC; --dim:#9CB3CC;
+    --brass:#8FBDEE; --rule:rgba(245,248,252,.18); --rule-soft:rgba(245,248,252,.09);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--bone);
+    background-image:radial-gradient(900px 620px at -6% 12%,rgba(143,189,238,.06),transparent 62%);
+    background-attachment:fixed;
+    font-family:Spectral,Georgia,serif;font-weight:300;
+    font-size:clamp(1.05rem,1rem + .3vw,1.2rem);line-height:1.78;letter-spacing:.004em;
+    -webkit-font-smoothing:antialiased}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{width:min(680px,90vw);margin-inline:auto}
+  a{color:var(--bone);text-decoration-thickness:1px;text-underline-offset:.22em;
+    text-decoration-color:var(--brass);transition:color .18s}
+  a:hover{color:var(--brass)}
+  a:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top{padding:2rem 0 0;font-size:.92rem}
+  .top a{color:var(--dim);text-decoration-color:var(--rule)}
+  .head{padding:clamp(2.5rem,7vh,4.5rem) 0 clamp(1.75rem,4vh,2.5rem);
+    border-bottom:1px solid var(--rule);margin-bottom:clamp(2rem,5vh,3rem)}
+  .head h1{margin:0;font-weight:200;letter-spacing:-.018em;line-height:1.14;
+    font-size:clamp(1.8rem,1.25rem + 2.3vw,2.9rem)}
+  .meta{margin:1.4rem 0 0;color:var(--dim);font-size:.93rem;line-height:1.7}
+  .meta span{display:block}
+  article h2{font-weight:400;letter-spacing:-.012em;line-height:1.25;
+    font-size:clamp(1.32rem,1.12rem + .75vw,1.7rem);margin:2.8rem 0 .9rem}
+  article h3{font-weight:500;font-size:1.08rem;margin:2rem 0 .6rem;color:var(--bone);
+    letter-spacing:-.004em}
+  article h3 em{font-style:normal;color:var(--brass);margin-right:.5rem;font-variant-numeric:tabular-nums}
+  article p{margin:0 0 1.35em}
+  article ul.caps{margin:0 0 1.5em;padding:0;list-style:none}
+  article ul.caps li{padding:.85rem 0;border-top:1px solid var(--rule-soft)}
+  article ul.caps li:first-child{border-top:1px solid var(--rule)}
+  article ul.caps b{font-weight:500}
+  article strong{font-weight:500;color:var(--bone)}
+  .lead{font-size:1.08em;color:var(--bone)}
+  .risks p{margin-bottom:1.2em}
+  .refs{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--rule-soft)}
+  .refs h2{font-size:1.18rem;margin-top:0}
+  .refs h4{font-size:.95rem;font-weight:500;margin:1.4rem 0 .5rem;color:var(--dim);letter-spacing:.01em}
+  .refs ul{margin:0;padding-left:1.15em;color:var(--dim);font-size:.95rem}
+  .refs li{margin-bottom:.55em}
+  .send{margin:2.5rem 0 0;font-style:italic;color:var(--dim)}
+  .foot{margin:3rem 0 0;padding:1.75rem 0 4rem;border-top:1px solid var(--rule);
+    color:var(--dim);font-size:.95rem}
+  .foot p{margin:0 0 .6em}
+</style>
+
+<div class="wrap top"><a href="index.html">&larr; Deepak Singh Manola</a></div>
+
+<header class="wrap head">
+  <h1>From Copilots to Coworkers: How Agentic AI Is Quietly Rewiring Banking (and What Insurance Can Learn)</h1>
+  <p class="meta">
+    <span>Deepak Singh Manola &middot; 28 April 2026 &middot; 10 min</span>
+    <span>Originally published on <a href="https://www.linkedin.com/pulse/from-copilots-coworkers-how-agentic-ai-quietly-what-can-singh-manola-xjbfc/">LinkedIn</a></span>
+  </p>
+</header>
+
+<article class="wrap">
+  <h2>The shift most leaders are still missing</h2>
+
+  <p class="lead">Every bank CEO has now said the words "agentic AI" on an earnings call. Most of their teams cannot tell you what the term actually means.</p>
+
+  <p>That confusion is expensive. Generative AI gave us better drafting, better summarization, better search. Agentic AI is a different category of system &mdash; one that plans, decides, uses tools, and executes multi-step work with limited human prompting. The distinction sounds academic until you watch one process a credit submission end-to-end while a junior analyst is still opening their inbox.</p>
+
+  <p>In Q3 2025 earnings calls, JPMorgan, Citi, Wells Fargo, and Goldman Sachs all named agentic AI as a strategic priority. Citi confirmed an active pilot with about 5,000 colleagues, with the CEO noting that complex multistep tasks could now be completed with a single prompt. JPMorgan went further: an internal roadmap leaked to CNBC describes a bank "fundamentally rewired" for AI, with agents creating investment banking decks in 30 seconds &mdash; work that previously required teams of junior bankers for hours.</p>
+
+  <p>Yet a Capgemini study found that fewer than 10% of financial institutions have agentic workloads in production for critical use cases, and 96% of respondents flagged regulatory and compliance challenges as the leading roadblock. The gap between boardroom ambition and shop-floor deployment has rarely been wider.</p>
+
+  <p>This piece does three things: defines what agentic AI actually is (using the recent arXiv literature, not the marketing decks), maps where banks are deploying it today with measurable outcomes, and closes with a sidebar on insurance &mdash; where the use cases are different but the underlying playbook converges.</p>
+
+  <h2>What "agentic" actually means &mdash; the arXiv view</h2>
+
+  <p>Strip away the vendor language and a clear technical definition emerges. In <em>Agentic AI Systems Applied to Tasks in Financial Services</em> (Okpala, Golgoon &amp; Kannan, <a href="https://arxiv.org/abs/2502.05439">arXiv:2502.05439</a>, Discover Financial Services research group, Feb 2025), agents are defined by a three-component architecture: memory stream, reflection, and planning. The memory stream records experience. Reflection lets the agent draw higher-level inferences from past actions. Planning lets it sequence steps toward a goal.</p>
+
+  <p>Practically, that translates into four capabilities a generative chatbot does not have:</p>
+
+  <ul class="caps">
+    <li><b>Goal decomposition</b> &mdash; breaking "build a credit memo" into sub-tasks</li>
+    <li><b>Tool use</b> &mdash; querying APIs, databases, and external systems autonomously</li>
+    <li><b>Self-correction</b> &mdash; detecting failed steps and replanning</li>
+    <li><b>Multi-agent collaboration</b> &mdash; specialist agents (data, modeling, compliance, writing) coordinated by a "judge" or orchestrator agent</li>
+  </ul>
+
+  <p>The Discover paper demonstrates this on credit card fraud detection, credit approval, and portfolio risk modeling. Their modeling crew runs EDA, feature engineering, hyperparameter tuning, and documentation. Their model risk management (MRM) crew independently checks compliance, replication, and conceptual soundness &mdash; agents auditing other agents, with humans in the loop on the decisions that matter.</p>
+
+  <p>A second arXiv paper worth knowing &mdash; <em>TradingAgents</em> (Xiao et al., <a href="https://arxiv.org/abs/2412.20138">arXiv:2412.20138</a>) &mdash; applies the same pattern to trading. Specialized agents for fundamental, sentiment, and technical analysis debate with researcher agents; trader agents execute; risk-management agents constrain. All built on the ReAct paradigm (Yao et al., <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a>), which interleaves reasoning traces with tool actions and remains the foundational reference for almost every production agentic system today.</p>
+
+  <p>The third paper any executive should read is <em>The Agentic Regulator</em> (Kurshan, Balch &amp; Byrd, <a href="https://arxiv.org/abs/2512.11933">arXiv:2512.11933</a>, Dec 2025). Its argument is uncomfortable: traditional model risk management was built for static, well-specified algorithms validated once. Agentic systems learn continuously, exchange latent signals between agents, and exhibit emergent behavior. The authors argue current MRM frameworks are structurally incapable of governing them &mdash; and propose a layered, agent-based regulatory architecture as a response.</p>
+
+  <p>That tension &mdash; between what agents can do and what governance can currently see &mdash; is the central operational risk in banking AI today.</p>
+
+  <h2>Where banks are actually deploying agentic AI</h2>
+
+  <p>Five clusters of use cases dominate the publicly disclosed deployments. Each is grounded in identifiable revenue, cost, or risk impact.</p>
+
+  <h3><em>1.</em> The autonomous junior analyst</h3>
+
+  <p>The most consequential deployment is also the most quietly transformative. JPMorgan's LLM Suite &mdash; using models from OpenAI and Anthropic, updated every eight weeks with proprietary data &mdash; has reached over 200,000 employees. Citi has put AI tools in over 175,000 hands. Bank of America and others bring the cross-industry total above 800,000 financial-services employees with AI in their daily workflow according to Evident Insights' 2025 tracking.</p>
+
+  <p>What changed in 2025 was that these copilots gained agency. The internal roadmap at JPMorgan now includes agents that handle multi-step tasks: pulling data, populating models, generating drafts, validating against templates, and flagging exceptions for human review. Derek Waldron, JPMorgan's chief analytics officer, frames the shift as workers moving from "makers" to "checkers" &mdash; humans validating agent output rather than producing it from scratch.</p>
+
+  <p>The financial signal is concrete. JPMorgan has disclosed over $220 million in benefit from AI-driven credit card upgrades and $100 million from AI-powered suggestions in its commercial bank, both tracked through controlled test/control experimentation. The bank previously estimated $2 billion in AI-related upside, with the agentic phase representing the next leg.</p>
+
+  <h3><em>2.</em> Fraud, AML, and KYC orchestration</h3>
+
+  <p>This is where the multi-agent pattern fits the work most naturally. Capgemini engagements now structure KYC and fraud detection as networks of specialized agents: a document processing agent, a document analysis agent, a sanctions screening agent, a user communication agent. Each operates non-deterministically &mdash; intent-driven rather than rule-driven &mdash; and a central orchestrator coordinates.</p>
+
+  <p>The Discover paper validates this empirically on credit card fraud detection. The advantage over traditional ML pipelines is not raw accuracy on a frozen test set; it is adaptive reasoning under novel patterns and the ability to generate audit-ready documentation as a first-class output, not an afterthought.</p>
+
+  <p>For a banking executive, the unlock is operational: financial crime teams that previously scaled linearly with alert volume can now scale sub-linearly, with humans focused on the cases agents flag as genuinely ambiguous.</p>
+
+  <h3><em>3.</em> Credit underwriting and decisioning</h3>
+
+  <p>A 2024 paper (Kubam, <em>Agentic AI for Autonomous, Explainable, and Real-Time Credit Risk Decision-Making</em>) lays out a framework where agents observe a "dynamic credit environment" and act with articulable decision paths &mdash; directly addressing the explainability problem that has historically blocked ML-based underwriting from spreading beyond risk-tolerant fintechs.</p>
+
+  <p>Upstart's AI underwriting models &mdash; long predating the agentic wave &mdash; were independently validated as up to 6&times; more accurate than FICO scores during the COVID lending crisis, with partner banks experiencing roughly 40% lower defaults than industry average. The next iteration replaces single-model scoring with agent crews that can pull alternative data, generate counterfactuals, and produce regulator-grade explanations on demand.</p>
+
+  <h3><em>4.</em> Wealth management &mdash; research, personalization, scenario simulation</h3>
+
+  <p>Citi's wealth management AI rollout combines conversational assistants with trading functions. Advisors can ask, "How would this portfolio respond to a 75bps rate hike?" and get scenario-based answers and proposed adjustments without manual modeling. The system learns from advisor feedback over time.</p>
+
+  <p>This is the use case where agentic AI most directly defends revenue rather than just cutting cost. The bottleneck in wealth management has always been advisor time per client. Agents that handle research, drafting, and scenario analysis multiply effective advisor capacity, which is the lever that compounds AUM.</p>
+
+  <h3><em>5.</em> Software development and IT operations</h3>
+
+  <p>Often overlooked, this is where agentic AI is showing the cleanest ROI today. Citi began providing AI agents to software development teams in July 2025. BNY has deployed roughly 100 "digital employees" with their own login credentials, communicating via email and Microsoft Teams, reporting to human managers. These agents handle ticket triage, code review, test generation, and routine maintenance.</p>
+
+  <p>For institutions still running decades of legacy code, agents that can read, document, and incrementally refactor systems are more economically valuable than any customer-facing application.</p>
+
+  <h2>The honest risk picture</h2>
+
+  <div class="risks">
+    <p>The hype cycle has obscured three risks that any banking executive should be tracking.</p>
+
+    <p><strong>Correlated behavior and herding.</strong> When many institutions deploy agents trained on similar data and tuned with similar objectives, the BIS and academic researchers warn of correlated, herd-like behavior that could amplify market shocks. The 1987 portfolio-insurance crash is the historical analogue. The Discover paper specifically calls out the need for human-in-the-loop modules to dampen this risk.</p>
+
+    <p><strong>Governance lag.</strong> As Kurshan et al. argue in <em>The Agentic Regulator</em>, MRM frameworks built for static models cannot govern systems that learn continuously and exchange latent signals between agents. Banks deploying agentic AI without rebuilding their governance layer are accumulating model risk faster than they can measure it.</p>
+
+    <p><strong>Specialized vs. foundation models.</strong> John Thompson (University of Michigan) has argued &mdash; correctly, in my view &mdash; that the answer for production agentic banking is not Claude or GPT directly, but thousands of smaller, role-specialized models orchestrated together. The economics, latency, and explainability of large foundation models do not survive contact with a regulated banking workflow at scale.</p>
+  </div>
+
+  <h2>Insurance sidebar &mdash; the same playbook, different surface area</h2>
+
+  <p>Insurance is running the same play with a quarter's lag. Evident's Q4 2025 data shows insurance AI deployments grew 87% year over year, with agentic AI accounting for one in five deployments and 56% of those agentic deployments concentrated in claims management.</p>
+
+  <p>Three patterns worth knowing:</p>
+
+  <p><strong>Claims</strong> is the insurance equivalent of fraud/AML in banking &mdash; the document-heavy, multi-step, operationally complex process where agents fit naturally. Allianz's Project Nemo uses one central agent coordinating seven specialists and reduced food spoilage claim processing time by 80%. McKinsey reports a major insurer that deployed 80+ AI models in claims, cutting complex-case liability assessment by 23 days, improving routing accuracy by 30%, and reducing customer complaints by 65%.</p>
+
+  <p><strong>Underwriting agents</strong> are starting to replicate banking's credit decisioning pattern. Carriers using sophisticated analytics are reportedly achieving combined ratios 6 percentage points lower and 40% increases in underwriter quote capacity, per WTW's 2026 survey. Cognizant's published architecture for life insurance underwriting describes planner-executor agents that sequence evidence requests, retry failed API calls, and skip unnecessary attending physician statements when prescription history is conclusive &mdash; exactly the goal-decomposition + tool-use pattern from the arXiv literature.</p>
+
+  <p><strong>Regulatory pressure</strong> is sharper than in banking. Colorado's ECDIS regulation (effective October 2025), NAIC Model Bulletin requirements, and NYDFS anti-discrimination testing standards are forcing insurers to build explainability and audit trails into agent design from day one &mdash; which, ironically, may leave insurance with cleaner agentic governance than banking by 2027.</p>
+
+  <h2>What this means for financial services leaders</h2>
+
+  <p>Three things matter more than the technology choice:</p>
+
+  <p>The most successful deployments treat agentic AI as <strong>process re-engineering, not feature addition</strong>. JPMorgan's CFO Jeremy Barnum has been explicit that pushing teams to "prove cost savings from AI" leads them to use AI inefficiently in ways that distract from the underlying process redesign. The technology is downstream of the operating model.</p>
+
+  <p>The institutions seeing real returns have <strong>disciplined measurement infrastructure</strong> &mdash; controlled experimentation, KPI tracking per use case, and the willingness to kill applications that don't move the needle. JPMorgan tracks hundreds of use cases this way. Most banks track none.</p>
+
+  <p>And <strong>the constraint is governance, not capability</strong>. Agentic systems can already do more than most institutions can safely deploy. The differentiator over the next 24 months will be which banks can build the observability, audit trails, and human-in-the-loop architectures that let them operate agents at scale without surprises.</p>
+
+  <p>The agentic shift in banking and insurance is not a question of if &mdash; it is a question of who builds the institutional muscle to deploy it responsibly first. The banks treating it as a technology procurement decision are already behind. The ones treating it as an operating-model rewrite are pulling away.</p>
+
+  <p class="send">If you found this useful, the most useful thing you can do is forward it to one risk officer, one COO, and one technologist on your team &mdash; agentic AI is a triangulation problem, not a CIO decision.</p>
+
+  <div class="refs">
+    <h2>References &amp; further reading</h2>
+
+    <h4>arXiv papers worth your time</h4>
+    <ul>
+      <li>Okpala, Golgoon &amp; Kannan (2025). <em>Agentic AI Systems Applied to Tasks in Financial Services: Modeling and Model Risk Management Crews.</em> <a href="https://arxiv.org/abs/2502.05439">arXiv:2502.05439</a></li>
+      <li>Kurshan, Balch &amp; Byrd (2025). <em>The Agentic Regulator: Risks for AI in Finance and a Proposed Agent-based Framework for Governance.</em> <a href="https://arxiv.org/abs/2512.11933">arXiv:2512.11933</a></li>
+      <li>Xiao, Sun, Luo &amp; Wang (2024). <em>TradingAgents: Multi-Agents LLM Financial Trading Framework.</em> <a href="https://arxiv.org/abs/2412.20138">arXiv:2412.20138</a></li>
+      <li>Yao et al. (2023). <em>ReAct: Synergizing Reasoning and Acting in Language Models.</em> <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li>
+      <li>Kubam (2024). <em>Agentic AI for Autonomous, Explainable, and Real-Time Credit Risk Decision-Making</em></li>
+    </ul>
+
+    <h4>Industry reports</h4>
+    <ul>
+      <li>Citigroup (Jan 2025). <em>Agentic AI: Finance &amp; the "Do It For Me" Economy</em></li>
+      <li>Deloitte (2025). <em>Agentic AI in Banking</em></li>
+      <li>BIS FSI Insights No. 19 (2024). <em>Intelligent Financial System: How AI Is Transforming Finance</em></li>
+      <li>Evident Insights (2025&ndash;2026). <em>Banks Go Agentic + AI Use Case Tracker</em></li>
+      <li>Capgemini (2025). <em>State of AI Agents in Financial Services</em></li>
+      <li>McKinsey (2025). <em>The Future of AI in Insurance</em></li>
+    </ul>
+  </div>
+</article>
+
+<footer class="wrap foot">
+  <p><a href="index.html">&larr; Back to all writing and work</a></p>
+  <p>Deepak Singh Manola &middot; Global VP, Data &amp; AI at Networth Corp</p>
+</footer>
+
+</body>
+</html>
